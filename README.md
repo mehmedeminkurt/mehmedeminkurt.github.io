@@ -23,7 +23,7 @@ Canlı site: [mehmedeminkurt.github.io](https://mehmedeminkurt.github.io)
 1. **Anahtar Doğrulama (Key Validation):** Kullanıcı arayüze bir anahtar girdiğinde `validateKey()` fonksiyonu anahtar biçimini denetler.
 2. **Adım Adım İzleme (Step-by-Step Pipeline):**
    - **Adım 1 — İstek Doğrulama:** Anahtarın veritabanındaki varlığı, kullanım durumu ve mağaza eşleşmesi kontrol edilir.
-   - **Adım 2 — Sipariş ve Mağaza İzolasyonu:** Prisma Client Extension benzeri sanal bir tenant filtresi ile mağazanın izole verisi çekilir.
+   - **Adım 2 — Sipariş ve Mağaza Filtresi:** Prisma Client Extension benzeri sanal bir tenant filtresi ile veriler mağaza kimliğiyle filtrelenerek çekilir.
    - **Adım 3 — IMAP / E-posta Dinleme:** Güvenli IMAP bağlantısı üzerinden tek kullanımlık doğrulama kodunun (Steam Guard vb.) posta kutusuna düşüşü simüle edilir.
    - **Adım 4 — Teslimat & Kod Tamamlama:** Kod ayrıştırılır, tek kullanımlık olarak işaretlenir ve istemci ekranına teslim edilir.
 3. **Canlı Terminal İzleyici (Terminal Trace):** Her adımda üretilen loglar, simüle edilmiş milisaniye gecikmeleriyle gerçekçi bir sunucu terminal çıktısı formatında DOM'a basılır.
