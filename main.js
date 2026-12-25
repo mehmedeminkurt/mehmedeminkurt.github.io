@@ -12,7 +12,7 @@
     f1_t:'Studying',f1_d:'Istanbul University-Cerrahpaşa, Computer Programming. GPA 3.86 / 4.00',
     f2_t:'Technologies',f3_t:'Live',
     cta_project:'See OtoGuard',cta_cv:'Download CV (PDF)',
-    p_lead:'Key-based delivery automation for stores that sell digital products. The buyer pastes the key that came with the order; the system validates it and delivers the details and a one-time verification code within seconds.',
+    p_lead:'Key-based delivery automation for stores that sell digital accounts. The buyer pastes the key that came with the order; the system validates it and delivers the details and a one-time verification code within seconds.',
     p_story:'Before OtoGuard, I ran simple webhook-based license and stock delivery scripts in production myself; as the need grew, this multi-tenant platform replaced them.',
     p_open:'Open otoguard.tr',p_private:'The source is in a private repository; happy to walk through it on request.',
     p2_lead:'A multi-tenant social media scheduling platform with role-based access control (RBAC) and an automated Brand Kit image engine. Features queued background publishing (Postgres SKIP LOCKED) for Instagram and LinkedIn, alongside Claude AI content generation.',
@@ -38,7 +38,7 @@
     h_edu:'Education',d1_w:'2025 \u2013 ongoing',d1_t:'Istanbul University-Cerrahpaşa',d1_r:'Computer Programming (Associate degree), GPA 3.86 / 4.00',
     d2_t:'Arnavutköy Vocational and Technical Anatolian High School',d2_r:'Information Technologies, Software Development. Graduated first in the school, diploma grade 92.43',
     d2_e:'As a volunteer systems and hardware lead, I led the team that set up and maintained the school\u2019s computer lab.',
-    h_skills:'Skills',k1_t:'Web & Server',k2_t:'Databases',k4_t:'Other',k4c:'Image processing (basic)',k4d:'English (B1)',
+    h_skills:'Skills',k1_t:'Web & Server',k2_t:'Databases',k4_t:'Other',k4c:'Image processing (basic)',k4d:'English (B1)',k4e:'AI coding tools (Claude Code, Codex)',
     h_contact:'Contact',c_loc:'Istanbul',c_note:'References available on request.'
   };
 
@@ -46,24 +46,33 @@
     d_h:'Try it: paste the key, get the code',d_note:'This is a simulation: the steps match the real flow, the data is fake.',
     cust_label:'Customer screen',trace_label:'Server log',
     u_h:'What\u2019s underneath',u_p:'You can try the three parts that keep this flow safe right here.',
-    sc1_t:'Keys must not be guessable',sc1_p:'Keys are generated with 96 bits of randomness, but bots can still try. One IP can try at most 5 different keys in 10 minutes, and the same key has its own separate limit.',
+    sc1_t:'Key attempts are limited',sc1_p:'Keys are generated with 96 bits of randomness, but bots can still try. One IP can try at most 5 different keys in 10 minutes, and the same key has its own separate limit.',
     sc2_t:'When two jobs arrive at once',sc2_p:'Microsoft rotates the refresh token on every refresh. If two jobs go out with the old token at the same time, the second one is rejected and the account connection breaks. The worker shares the refresh in flight for the same account as a single promise.',
-    sc3_t:'Forgetting a filter must be impossible',sc3_p:'Instead of writing the store_id condition by hand in every query, a Prisma Client Extension adds it automatically. One store can\u2019t see another store\u2019s data.',
-    w1_label:'Attacker simulator',w2_label:'Token refresh race',w3_label:'Store isolation',
-    n_h:'By the numbers',n1_k:'TypeScript (source & tests)',n1_v:'39,380 lines, 194 files',n2_k:'UI templates',n2_v:'22,658 lines, 57 files (EJS)',n3_k:'API',n3_v:'208 endpoints, 17 route files',n4_k:'Data',n4_v:'17 models, 18 migrations',n5_k:'Tests',n5_v:'395 Playwright E2E scenarios, 61 files',n6_k:'History',n6_v:'182 commits, 110 days, solo developer',
+    sc3_t:'Queries are filtered by store',sc3_p:'When a store\u2019s data is requested, the query is filtered by store ID (store_id). A Prisma Client Extension adds this condition automatically to the queries that use it.',
+    w1_label:'Attacker simulator',w2_label:'Token refresh race',w3_label:'Store filter',
+    n_h:'By the numbers',n1_k:'TypeScript (source & tests)',n1_v:'56,648 lines, 313 files',n2_k:'UI templates',n2_v:'24,342 lines, 71 files (EJS)',n3_k:'API',n3_v:'233 endpoints, 17 route files',n4_k:'Data',n4_v:'20 models, 32 migrations',n5_k:'Tests',n5_v:'699 Playwright E2E scenarios, 136 files',n6_k:'History',n6_v:'506 commits, 153 days, solo developer, built with AI coding tools (Claude Code, Codex)',
+    r_h:'Added in recent months',
+    r1:'Customer side in Turkish and English: pages and API messages are translated on the server.',
+    r2:'Game selection in parts: customers can spread their picks over time, within a period the store sets.',
+    r3:'Sales tools for stores: listing link, promo area, game credit offers.',
+    r4:'Storefront customisation: game catalogue, hero scene and 9 themes.',
+    r5:'Redesign of every interface; WebP images and versioned caching.',
+    r6:'Security hardening: SSRF, XSS, role checks, mail sender and DMARC checks, 90-day log retention.',
+    r7:'Platforms: Steam and Rockstar are live; adapters for other platforms are in development.',
+    r8:'Testing: E2E scenarios grew from about 300 to 690+.',
     l_h:'What I haven\u2019t done yet',
     l1:'SQLite is fast and easy to back up on a single server; busy order periods will call for PostgreSQL.',
     l2:'Rate-limit counters live in memory; they should move to Redis if the server becomes a cluster.',
     l3:'Form requests have no CSRF token; they rely on SameSite=Lax cookies and Origin checks.',
-    l4:'Code lookup polls every 5 seconds; IMAP IDLE could make it instant.',
-    l5:'No CI/CD; deployment is a manual build on the server.',
+    l4:'Code lookup polls every 2 seconds (for up to 90 seconds); IMAP IDLE could make it instant.',
+    l5:'No CI/CD: tests don\u2019t run in CI and deployment is done by hand on the server. The only GitHub Actions job updates the statistics on this site.',
     fl3:'BullMQ queue (Redis)',
-    sp3_d:'AES-256-GCM encrypted fields, bcrypt, JWT sessions, rate limiting, admin 2FA, SSRF protection for IMAP',
+    sp3_d:'AES-256-GCM encrypted fields, bcrypt, JWT sessions, TOTP 2FA (admin, store, customer), rate limiting, SSRF protection for IMAP, 90-day log retention',
     sp4_t:'Resilience',sp4_d:'Retries with backoff, a circuit breaker that rests a mailbox for 1 hour after 5 failures, worker heartbeat',
     sp5_d:'Turkish and English, dark and light themes, public status page'
   });
 
-  Object.assign(EN,{tb1:'Key limit',tb2:'Token race',tb3:'Store isolation',sp_h:'Stack and security'});
+  Object.assign(EN,{tb1:'Key limit',tb2:'Token race',tb3:'Store filter',sp_h:'Stack and security'});
   var TR={},nodes=[].slice.call(document.querySelectorAll('[data-i18n]')),alts=[].slice.call(document.querySelectorAll('[data-i18n-alt]'));
   nodes.forEach(function(n){TR[n.getAttribute('data-i18n')]=n.innerHTML});
   alts.forEach(function(n){TR[n.getAttribute('data-i18n-alt')]=n.getAttribute('alt')});
@@ -85,18 +94,18 @@
 
   // ---- dynamic stats & count-up animation
   var FALLBACK_STATS = {
-    tsLines: 39380,
-    tsFiles: 194,
-    ejsLines: 22658,
-    ejsFiles: 57,
-    endpoints: 208,
+    tsLines: 56648,
+    tsFiles: 313,
+    ejsLines: 24342,
+    ejsFiles: 71,
+    endpoints: 233,
     routeFiles: 17,
-    models: 17,
-    migrations: 18,
-    e2eTests: 395,
-    e2eFiles: 61,
-    commits: 182,
-    days: 110
+    models: 20,
+    migrations: 32,
+    e2eTests: 699,
+    e2eFiles: 136,
+    commits: 506,
+    days: 153
   };
 
   var statKeys = ['n1_v','n2_v','n3_v','n4_v','n5_v','n6_v'];
@@ -115,13 +124,13 @@
 
   function getRowText(rowId, vals, l){
     if(rowId === 'n1_v'){
-      var f = formatNum(vals.tsFiles != null ? vals.tsFiles : 194, l);
+      var f = formatNum(vals.tsFiles != null ? vals.tsFiles : 313, l);
       return l === 'en'
         ? formatNum(vals.tsLines, l) + ' lines, ' + f + ' files'
         : formatNum(vals.tsLines, l) + ' sat\u0131r, ' + f + ' dosya';
     }
     if(rowId === 'n2_v'){
-      var f = formatNum(vals.ejsFiles != null ? vals.ejsFiles : 57, l);
+      var f = formatNum(vals.ejsFiles != null ? vals.ejsFiles : 71, l);
       return l === 'en'
         ? formatNum(vals.ejsLines, l) + ' lines, ' + f + ' files (EJS)'
         : formatNum(vals.ejsLines, l) + ' sat\u0131r, ' + f + ' dosya (EJS)';
@@ -133,22 +142,22 @@
         : formatNum(vals.endpoints, l) + ' endpoint, ' + rf + ' rota dosyas\u0131';
     }
     if(rowId === 'n4_v'){
-      var m = formatNum(vals.migrations != null ? vals.migrations : 18, l);
+      var m = formatNum(vals.migrations != null ? vals.migrations : 32, l);
       return l === 'en'
         ? formatNum(vals.models, l) + ' models, ' + m + ' migrations'
         : formatNum(vals.models, l) + ' model, ' + m + ' migration';
     }
     if(rowId === 'n5_v'){
-      var ef = formatNum(vals.e2eFiles != null ? vals.e2eFiles : 61, l);
+      var ef = formatNum(vals.e2eFiles != null ? vals.e2eFiles : 136, l);
       return l === 'en'
         ? formatNum(vals.e2eTests, l) + ' Playwright E2E scenarios, ' + ef + ' files'
         : formatNum(vals.e2eTests, l) + ' Playwright E2E senaryosu, ' + ef + ' dosya';
     }
     if(rowId === 'n6_v'){
-      var d = formatNum(vals.days != null ? vals.days : 110, l);
+      var d = formatNum(vals.days != null ? vals.days : 153, l);
       return l === 'en'
-        ? formatNum(vals.commits, l) + ' commits, ' + d + ' days, solo developer'
-        : formatNum(vals.commits, l) + ' commit, ' + d + ' g\u00fcn, tek geli\u015ftirici';
+        ? formatNum(vals.commits, l) + ' commits, ' + d + ' days, solo developer, built with AI coding tools (Claude Code, Codex)'
+        : formatNum(vals.commits, l) + ' commit, ' + d + ' g\u00fcn, tek geli\u015ftirici, AI kodlama ara\u00e7lar\u0131yla (Claude Code, Codex)';
     }
     return '';
   }
