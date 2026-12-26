@@ -2,7 +2,7 @@
 
 Mehmed Emin Kurt'un kişisel web sitesi ve interaktif OtoGuard sipariş teslimat simülatörü.
 
-Canlı site: [mehmedeminkurt.github.io](https://mehmedeminkurt.github.io)
+Canlı site: [mehmedeminkurt.com](https://mehmedeminkurt.com)
 
 ---
 
