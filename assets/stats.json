@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-28T11:00:16.483Z",
-  "commits": 550,
-  "days": 156,
-  "tsLines": 62989,
-  "tsFiles": 369,
-  "ejsLines": 25306,
-  "ejsFiles": 80,
-  "endpoints": 251,
+  "updated": "2026-12-29T10:38:07.750Z",
+  "commits": 558,
+  "days": 157,
+  "tsLines": 63433,
+  "tsFiles": 374,
+  "ejsLines": 25361,
+  "ejsFiles": 81,
+  "endpoints": 252,
   "routeFiles": 17,
   "models": 32,
-  "migrations": 45,
-  "e2eTests": 861,
-  "e2eFiles": 158
+  "migrations": 46,
+  "e2eTests": 873,
+  "e2eFiles": 161
 }
